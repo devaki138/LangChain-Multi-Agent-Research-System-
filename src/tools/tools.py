@@ -11,14 +11,31 @@ import trafilatura
 
 load_dotenv()
 
-tavily = TavilyClient(api_key=os.getenv("TAVILY_API_Key"))
+tavily = TavilyClient(api_key=os.getenv("TAVILY_API_KEY"))
 
 
 @tool
 def web_search(query: str) -> str:
-    """Search the web for recent and reliable information on a topic. Returns Titles, URLs and"""
-    results = tavily.search(query=query, max_results=5)
-    print(results)
+    """Search the web for recent and reliable information on a topic.
+    Returns titles, URLs and short content snippets of the top results."""
+    try:
+        results = tavily.search(query=query, max_results=5)
+    except Exception as exc:
+        return f"Error: web search failed: {exc}"
+
+    items = results.get("results", [])
+    if not items:
+        return "No results found."
+
+    formatted = []
+    for item in items:
+        snippet = (item.get("content") or "").strip()[:500]
+        formatted.append(
+            f"Title: {item.get('title', 'Untitled')}\n"
+            f"URL: {item.get('url', '')}\n"
+            f"Content: {snippet}"
+        )
+    return "\n\n---\n\n".join(formatted)
 
 
 # ---------------------------------------------------------------------------

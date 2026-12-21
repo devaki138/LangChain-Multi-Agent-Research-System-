@@ -1,4 +1,4 @@
-from src.tools.tool import web_search, scrape_url
+from src.pipelines.pipeline import research_pipeline
 
-results = scrape_url.invoke("https://techcrunch.com/category/artificial-intelligence/")
-print(results)
+topic = "The impact of AI on job market in 2026"
+research_pipeline(topic)
