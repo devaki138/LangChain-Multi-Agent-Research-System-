@@ -52,6 +52,15 @@ st.markdown(
 .block-container { padding-top: 2.2rem; max-width: 1180px; }
 header[data-testid="stHeader"] { background: transparent; }
 
+/* Clicking/tapping empty space focuses Streamlit's page containers, and the
+   browser draws a focus box around them. Hide it on the containers only;
+   inputs and buttons keep their own focus styles. */
+[data-testid="stMain"]:focus, [data-testid="stMain"]:focus-visible,
+[data-testid="stSidebar"]:focus, [data-testid="stSidebar"]:focus-visible,
+[data-testid="stAppViewContainer"]:focus, [data-testid="stAppViewContainer"]:focus-visible,
+[data-testid="stMainBlockContainer"]:focus, [data-testid="stMainBlockContainer"]:focus-visible
+{ outline: none !important; box-shadow: none !important; }
+
 /* Hero */
 .hero { padding: 2.2rem 2.4rem; border-radius: 22px; border: 1px solid var(--border);
         background:
